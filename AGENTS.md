@@ -1,4 +1,4 @@
-# dvr_next - notes for coding agents
+# CCTV_Local - notes for coding agents
 
 Conventions for automated contributors to this repository. People should read
 [CONTRIBUTING.md](CONTRIBUTING.md) first; everything there applies here too.
@@ -10,7 +10,7 @@ maintainer can be in Italian, the files never.
 
 ## 1. Project in brief
 
-Personal fork (`denvermotel/dvr_next`) of the Home Assistant integration `hikvision_local`
+Personal fork (`denvermotel/CCTV_Local`) of the Home Assistant integration `hikvision_local`
 (domain `hikvision_local`, fork version 3.0.1, based on upstream 2.2.0), which continues `maciej-or/hikvision_next`. It talks
 to Hikvision NVRs, DVRs and IP cameras over ISAPI and exposes cameras, motion events, switches
 and diagnostics in Home Assistant. Stack: Python 3.14, Home Assistant 2026.11 or later. The
@@ -169,12 +169,12 @@ specs. Agents in `.claude/agents/` load at session start: put them there before 
 - Never `sed -i`: write to a temporary file and replace the original, then check the file is
   not empty.
 - This folder is synced by Google Drive and is not a git repository: the repository is
-  `github.com/denvermotel/dvr_next`. Sync can be slow; it is not an error.
+  `github.com/denvermotel/CCTV_Local`. Sync can be slow; it is not an error.
 
 ## 10. Commands
 
 - Start: none (the integration runs inside Home Assistant; install via the Marketplace custom
-  repository `denvermotel/dvr_next`).
+  repository `denvermotel/CCTV_Local`).
 - Tests: `pytest`
 - Lint and format: `ruff check custom_components tests` and `ruff format --check custom_components tests`
 - Build: none

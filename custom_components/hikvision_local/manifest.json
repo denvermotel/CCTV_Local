@@ -6,10 +6,10 @@
   "codeowners": ["@denvermotel", "@brave0d", "@maciej-or"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/denvermotel/dvr_next",
+  "documentation": "https://github.com/denvermotel/CCTV_Local",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/denvermotel/dvr_next/issues",
+  "issue_tracker": "https://github.com/denvermotel/CCTV_Local/issues",
   "requirements": [
     "xmltodict>=0.13.0",
     "requests-toolbelt==1.0.0"

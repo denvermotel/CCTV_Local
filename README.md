@@ -1,10 +1,10 @@
 # CCTV Local
 
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/denvermotel/dvr_next?style=flat-square) [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/denvermotel/CCTV_Local?style=flat-square) [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 
 The Home Assistant integration for local CCTV: surveillance cameras, DVRs and NVRs over the Hikvision ISAPI, with no cloud. Receives and switches detection of alarm events. Provides video streams.
 
-CCTV Local is maintained by [@denvermotel](https://github.com/denvermotel) in the fork [denvermotel/dvr_next](https://github.com/denvermotel/dvr_next). It is based on [hikvision_local](https://github.com/brave0d/hikvision_local) by [@brave0d](https://github.com/brave0d), which continues [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)).
+CCTV Local is maintained by [@denvermotel](https://github.com/denvermotel) in the fork [denvermotel/CCTV_Local](https://github.com/denvermotel/CCTV_Local). It is based on [hikvision_local](https://github.com/brave0d/hikvision_local) by [@brave0d](https://github.com/brave0d), which continues [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)).
 
 ## Moving from hikvision_next
 
@@ -120,7 +120,7 @@ The scope supported features depends on device model, setup and firmware version
 
 ## Installation
 
-[<img src="https://my.home-assistant.io/badges/hacs_repository.svg">](https://my.home-assistant.io/redirect/hacs_repository/?owner=denvermotel&repository=dvr_next&category=integration)
+[<img src="https://my.home-assistant.io/badges/hacs_repository.svg">](https://my.home-assistant.io/redirect/hacs_repository/?owner=denvermotel&repository=CCTV_Local&category=integration)
 
 CCTV Local needs Home Assistant 2026.11 or later.
 
@@ -251,7 +251,7 @@ Models reported to work. Recorded data from many of them is used in the tests.
 
 ## Credits
 
-- [@denvermotel](https://github.com/denvermotel): maintainer of this fork (dvr_next)
+- [@denvermotel](https://github.com/denvermotel): maintainer of this fork (CCTV_Local)
 - [@brave0d](https://github.com/brave0d): author of [hikvision_local](https://github.com/brave0d/hikvision_local), the base of this fork
 - [@maciej-or](https://github.com/maciej-or) (Maciej): author of the original [hikvision_next](https://github.com/maciej-or/hikvision_next)
 
@@ -285,4 +285,4 @@ Thank you to everyone who sponsors this project.
 
 ---
 
-Personal fork [denvermotel/dvr_next](https://github.com/denvermotel/dvr_next), based on [brave0d/hikvision_local](https://github.com/brave0d/hikvision_local) (compatible with Home Assistant 2026.11), which continues [maciej-or/hikvision_next](https://github.com/maciej-or/hikvision_next). The integration domain stays `hikvision_local`. Tested on: Annke DW81KN DVR.
+Personal fork [denvermotel/CCTV_Local](https://github.com/denvermotel/CCTV_Local), based on [brave0d/hikvision_local](https://github.com/brave0d/hikvision_local) (compatible with Home Assistant 2026.11), which continues [maciej-or/hikvision_next](https://github.com/maciej-or/hikvision_next). The integration domain stays `hikvision_local`. Tested on: Annke DW81KN DVR.
