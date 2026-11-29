@@ -1,17 +1,17 @@
-# Hikvision Local
+# Camera Local
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/brave0d/hikvision_local?style=flat-square) [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 
 The Home Assistant integration for Hikvision NVRs and IP cameras. Receives and switches detection of alarm events. Provides video streams.
 
-Hikvision Local continues [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)).
+Camera Local continues [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)).
 
 ## Moving from hikvision_next
 
-Hikvision Local uses its own domain, `hikvision_local`, so it can be installed next to hikvision_next. Things to update when you switch:
+Camera Local uses its own domain, `hikvision_local`, so it can be installed next to hikvision_next. Things to update when you switch:
 
-- Add your devices under Hikvision Local. While hikvision_next is still installed, `+ Add Integration` offers to import its devices with their address, credentials and notifications host settings. Entity IDs are new.
-- Then remove each device from hikvision_next; a repair issue reminds you. hikvision_next resets the device's notifications host when it is removed, so reload Hikvision Local afterwards, or set the notifications host again.
+- Add your devices under Camera Local. While hikvision_next is still installed, `+ Add Integration` offers to import its devices with their address, credentials and notifications host settings. Entity IDs are new.
+- Then remove each device from hikvision_next; a repair issue reminds you. hikvision_next resets the device's notifications host when it is removed, so reload Camera Local afterwards, or set the notifications host again.
 - The Home Assistant event is now `hikvision_local_event` (was `hikvision_next_event`). Update automations that trigger on it.
 - Event notifications now go to `/api/hikvision_local` (was `/api/hikvision`). If you set the device's notification host by hand, change its URL. With `Set Notifications Host` checked, the integration updates it for you.
 - Actions are now `hikvision_local.reboot`, `hikvision_local.isapi_request` and `hikvision_local.update_snapshot`.
@@ -122,29 +122,29 @@ The scope supported features depends on device model, setup and firmware version
 
 [<img src="https://my.home-assistant.io/badges/hacs_repository.svg">](https://my.home-assistant.io/redirect/hacs_repository/?owner=brave0d&repository=hikvision_local&category=integration)
 
-Hikvision Local needs Home Assistant 2026.11 or later.
+Camera Local needs Home Assistant 2026.11 or later.
 
 ### With the Marketplace
 
-1. Press the button above. The Marketplace, under `Settings / Marketplace`, offers to add the repository as a custom repository, then to download `Hikvision Local`. It needs a GitHub connection.
+1. Press the button above. The Marketplace, under `Settings / Marketplace`, offers to add the repository as a custom repository, then to download `Camera Local`. It needs a GitHub connection.
 2. Integrations with a setup dialog load without a restart. On the `Settings / Devices & Services` page press `+ Add Integration`.
-3. Search for `Hikvision Local` and add your Hikvision device using the setup dialog. Repeat the last 2 steps for more devices.
+3. Search for `Camera Local` and add your Hikvision device using the setup dialog. Repeat the last 2 steps for more devices.
 
 Updates appear under `Settings / Updates`.
 
-If you installed Hikvision Local with HACS, upgrading Home Assistant to 2026.11 moves it to the Marketplace with your other downloads; it keeps receiving updates.
+If you installed Camera Local with HACS, upgrading Home Assistant to 2026.11 moves it to the Marketplace with your other downloads; it keeps receiving updates.
 
 ### Manual
 
 1. copy `custom_components/hikvision_local` folder into `config/custom_components`
 2. restart Home Assistant
 3. on `Settings / Devices & Services` page press `+ Add Integration`
-4. search for `Hikvision Local` and add your Hikvision device using config dialog, repeat the last 2 steps for more devices
+4. search for `Camera Local` and add your Hikvision device using config dialog, repeat the last 2 steps for more devices
 
 ### Removal
 
-1. On the `Settings / Devices & Services` page, open `Hikvision Local`, open the three-dot menu of the device and choose `Delete`. If the integration set the device's Notifications Host, it is reset to `http://0.0.0.0:80/`; otherwise reset it in the device's web interface so the device stops sending events.
-2. To remove the integration completely, remove `Hikvision Local` in the Marketplace (or delete `config/custom_components/hikvision_local`) and restart Home Assistant.
+1. On the `Settings / Devices & Services` page, open `Camera Local`, open the three-dot menu of the device and choose `Delete`. If the integration set the device's Notifications Host, it is reset to `http://0.0.0.0:80/`; otherwise reset it in the device's web interface so the device stops sending events.
+2. To remove the integration completely, remove `Camera Local` in the Marketplace (or delete `config/custom_components/hikvision_local`) and restart Home Assistant.
 
 ## Hikvision device setup checklist
 
@@ -251,7 +251,7 @@ Models reported to work. Recorded data from many of them is used in the tests.
 
 ## Credits
 
-Hikvision Local is built on [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)) and its contributors. It also includes work from these forks and pull requests, each credited in its commit:
+Camera Local is built on [hikvision_next](https://github.com/maciej-or/hikvision_next) by Maciej ([@maciej-or](https://github.com/maciej-or)) and its contributors. It also includes work from these forks and pull requests, each credited in its commit:
 
 - [@daveinc](https://github.com/daveinc): PTZ control, event states
 - [@zyloid](https://github.com/zyloid) (Steve Horne): PTZ control
@@ -272,7 +272,7 @@ Hikvision Local is built on [hikvision_next](https://github.com/maciej-or/hikvis
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-brave0d-ea4aaa?logo=githubsponsors&style=flat-square)](https://github.com/sponsors/brave0d)
 
-If Hikvision Local is useful to you, you can [sponsor its development](https://github.com/sponsors/brave0d). To thank the original author of hikvision_next, you can [support Maciej on Ko-fi](https://ko-fi.com/maciejor).
+If Camera Local is useful to you, you can [sponsor its development](https://github.com/sponsors/brave0d). To thank the original author of hikvision_next, you can [support Maciej on Ko-fi](https://ko-fi.com/maciejor).
 
 ### Sponsors
 

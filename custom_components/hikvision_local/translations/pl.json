@@ -37,7 +37,7 @@
       },
       "import_hikvision_next": {
         "title": "Import z hikvision_next",
-        "description": "Wybierz urządzenie z hikvision_next do skonfigurowania tutaj. Adres, dane logowania i ustawienia hosta powiadomień zostaną przeniesione. Jeśli hikvision_next ustawia host powiadomień urządzenia, przejmie go Hikvision Local; zdarzenia będą wtedy trafiać tylko do Hikvision Local.",
+        "description": "Wybierz urządzenie z hikvision_next do skonfigurowania tutaj. Adres, dane logowania i ustawienia hosta powiadomień zostaną przeniesione. Jeśli hikvision_next ustawia host powiadomień urządzenia, przejmie go Camera Local; zdarzenia będą wtedy trafiać tylko do Camera Local.",
         "data": {
           "entry_id": "Urządzenie"
         }
@@ -221,12 +221,12 @@
     },
     "remove_hikvision_next": {
       "title": "Usuń {device} z hikvision_next",
-      "description": "**{device}** jest skonfigurowane jednocześnie w Hikvision Local i hikvision_next. Obie integracje odpytują urządzenie, a host powiadomień może wskazywać tylko na jedną z nich.\n\n1. Usuń urządzenie z hikvision_next (Ustawienia > Urządzenia i usługi > hikvision_next).\n2. hikvision_next po usunięciu resetuje host powiadomień urządzenia, więc potem przeładuj Hikvision Local albo ustaw host powiadomień ponownie.\n\nTen komunikat zniknie po usunięciu wpisu z hikvision_next."
+      "description": "**{device}** jest skonfigurowane jednocześnie w Camera Local i hikvision_next. Obie integracje odpytują urządzenie, a host powiadomień może wskazywać tylko na jedną z nich.\n\n1. Usuń urządzenie z hikvision_next (Ustawienia > Urządzenia i usługi > hikvision_next).\n2. hikvision_next po usunięciu resetuje host powiadomień urządzenia, więc potem przeładuj Camera Local albo ustaw host powiadomień ponownie.\n\nTen komunikat zniknie po usunięciu wpisu z hikvision_next."
     }
   },
   "exceptions": {
     "entry_not_found": {
-      "message": "Brak urządzenia Hikvision Local o identyfikatorze wpisu konfiguracji {entry_id}."
+      "message": "Brak urządzenia Camera Local o identyfikatorze wpisu konfiguracji {entry_id}."
     },
     "entry_not_loaded": {
       "message": "{name} nie jest załadowane (stan: {state}). Poczekaj na zakończenie konfiguracji albo sprawdź jego stan w Ustawienia > Urządzenia oraz usługi."
