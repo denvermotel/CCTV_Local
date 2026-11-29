@@ -1,18 +1,18 @@
 {
   "domain": "hikvision_local",
-  "name": "Camera Local",
+  "name": "CCTV Local",
   "after_dependencies": ["http", "media_source", "network", "stream"],
   "categories": ["security_safety.cameras"],
-  "codeowners": ["@brave0d"],
+  "codeowners": ["@denvermotel", "@brave0d", "@maciej-or"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/brave0d/hikvision_local",
+  "documentation": "https://github.com/denvermotel/dvr_next",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/brave0d/hikvision_local/issues",
+  "issue_tracker": "https://github.com/denvermotel/dvr_next/issues",
   "requirements": [
     "xmltodict>=0.13.0",
     "requests-toolbelt==1.0.0"
   ],
-  "version": "3.0.0"
+  "version": "3.0.1"
 }

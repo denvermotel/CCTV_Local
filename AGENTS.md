@@ -11,7 +11,7 @@ maintainer can be in Italian, the files never.
 ## 1. Project in brief
 
 Personal fork (`denvermotel/dvr_next`) of the Home Assistant integration `hikvision_local`
-(domain `hikvision_local`, fork version 3.0.0, based on upstream 2.2.0), which continues `maciej-or/hikvision_next`. It talks
+(domain `hikvision_local`, fork version 3.0.1, based on upstream 2.2.0), which continues `maciej-or/hikvision_next`. It talks
 to Hikvision NVRs, DVRs and IP cameras over ISAPI and exposes cameras, motion events, switches
 and diagnostics in Home Assistant. Stack: Python 3.14, Home Assistant 2026.11 or later. The
 fork is installed from the Home Assistant Marketplace as a custom repository and runs against

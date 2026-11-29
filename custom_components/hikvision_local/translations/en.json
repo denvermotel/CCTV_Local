@@ -37,7 +37,7 @@
       },
       "import_hikvision_next": {
         "title": "Import from hikvision_next",
-        "description": "Choose the hikvision_next device to set up here. Its address, credentials and notifications host settings are taken over. If hikvision_next sets the device's notifications host, Camera Local takes it over; events then go to Camera Local only.",
+        "description": "Choose the hikvision_next device to set up here. Its address, credentials and notifications host settings are taken over. If hikvision_next sets the device's notifications host, CCTV Local takes it over; events then go to CCTV Local only.",
         "data": {
           "entry_id": "Device"
         }
@@ -221,12 +221,12 @@
     },
     "remove_hikvision_next": {
       "title": "Remove {device} from hikvision_next",
-      "description": "**{device}** is set up in both Camera Local and hikvision_next. Both poll the device, and its notifications host can point at only one of them.\n\n1. Remove the device from hikvision_next (Settings > Devices & services > hikvision_next).\n2. hikvision_next resets the device's notifications host when it is removed, so reload Camera Local afterwards, or set the notifications host again.\n\nThis message goes away once the hikvision_next entry is removed."
+      "description": "**{device}** is set up in both CCTV Local and hikvision_next. Both poll the device, and its notifications host can point at only one of them.\n\n1. Remove the device from hikvision_next (Settings > Devices & services > hikvision_next).\n2. hikvision_next resets the device's notifications host when it is removed, so reload CCTV Local afterwards, or set the notifications host again.\n\nThis message goes away once the hikvision_next entry is removed."
     }
   },
   "exceptions": {
     "entry_not_found": {
-      "message": "No Camera Local device with config entry ID {entry_id}."
+      "message": "No CCTV Local device with config entry ID {entry_id}."
     },
     "entry_not_loaded": {
       "message": "{name} isn't loaded (state: {state}). Wait until it has set up, or check its status in Settings > Devices & services."
