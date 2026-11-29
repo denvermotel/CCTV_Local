@@ -1,0 +1,238 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Re-configuration was successful",
+      "nothing_to_import": "There are no hikvision_next devices left to import.",
+      "import_incomplete": "The hikvision_next entry lacks the address or credentials. Set the device up as a new device."
+    },
+    "step": {
+      "user": {
+        "description": "Please enter credentials to NVR or IP camera",
+        "data": {
+          "host": "URL",
+          "password": "Password",
+          "username": "Username",
+          "verify_ssl": "Verify SSL certificate (uncheck for self-signed certificate)",
+          "rtsp_port_forced": "Force RTSP port (Optional)",
+          "set_alarm_server": "Set notifications host using following address:",
+          "alarm_server": "Home Assistant address accessible by Hikvison device",
+          "alert_stream": "Read events from the device (alert stream)"
+        },
+        "data_description": {
+          "host": "Address of the NVR or camera, with http:// or https://, for example http://192.168.1.64",
+          "verify_ssl": "Turn off for devices with a self-signed HTTPS certificate",
+          "username": "A device user with the permissions listed in the README",
+          "password": "Password of that user",
+          "set_alarm_server": "Let the integration point the device's Notifications Host at Home Assistant, so events arrive. It is reset when the integration is unloaded or removed",
+          "alarm_server": "Home Assistant address the device can reach, for example http://192.168.1.10:8123",
+          "rtsp_port_forced": "Only when the RTSP port the device reports isn't the one to use, for example behind port forwarding",
+          "alert_stream": "The integration keeps a connection open to the device and reads its events, so the device doesn't need to reach Home Assistant and the notifications host isn't used. Turn on when notifications don't arrive, for example from old firmware that Home Assistant rejects"
+        },
+        "menu_options": {
+          "import_hikvision_next": "Import a device from hikvision_next",
+          "manual": "Set up a new device"
+        }
+      },
+      "import_hikvision_next": {
+        "title": "Import from hikvision_next",
+        "description": "Choose the hikvision_next device to set up here. Its address, credentials and notifications host settings are taken over. If hikvision_next sets the device's notifications host, Hikvision Local takes it over; events then go to Hikvision Local only.",
+        "data": {
+          "entry_id": "Device"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "insufficient_permission": "Access forbidden, check user permissions",
+      "unknown": "Unexpected error"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "motion_human": {
+        "name": "Person"
+      },
+      "motion_vehicle": {
+        "name": "Vehicle"
+      },
+      "connection": {
+        "name": "Connection"
+      },
+      "motiondetection": {
+        "name": "Motion"
+      },
+      "tamperdetection": {
+        "name": "Video Tampering"
+      },
+      "videoloss": {
+        "name": "Video Loss"
+      },
+      "scenechangedetection": {
+        "name": "Scene Change"
+      },
+      "fielddetection": {
+        "name": "Intrusion"
+      },
+      "linedetection": {
+        "name": "Line Crossing"
+      },
+      "regionentrance": {
+        "name": "Region Entrance"
+      },
+      "regionexiting": {
+        "name": "Region Exiting"
+      },
+      "io": {
+        "name": "Alarm Input {io_port_id}"
+      }
+    },
+    "switch": {
+      "alarm_output": {
+        "name": "Alarm Output {port_no}"
+      },
+      "holiday_mode": {
+        "name": "Holiday Mode"
+      },
+      "motiondetection": {
+        "name": "Motion Detection"
+      },
+      "tamperdetection": {
+        "name": "Video Tampering Detection"
+      },
+      "videoloss": {
+        "name": "Video Loss Detection"
+      },
+      "scenechangedetection": {
+        "name": "Scene Change Detection"
+      },
+      "fielddetection": {
+        "name": "Intrusion Detection"
+      },
+      "linedetection": {
+        "name": "Line Crossing Detection"
+      },
+      "regionentrance": {
+        "name": "Region Entrance Detection"
+      },
+      "regionexiting": {
+        "name": "Region Exiting Detection"
+      },
+      "io": {
+        "name": "Alarm Input {io_port_id}"
+      },
+      "notify_motiondetection": {
+        "name": "Notify HA of motion"
+      },
+      "notify_tamperdetection": {
+        "name": "Notify HA of video tampering"
+      },
+      "notify_videoloss": {
+        "name": "Notify HA of video loss"
+      },
+      "notify_scenechangedetection": {
+        "name": "Notify HA of scene change"
+      },
+      "notify_fielddetection": {
+        "name": "Notify HA of intrusion"
+      },
+      "notify_linedetection": {
+        "name": "Notify HA of line crossing"
+      },
+      "notify_regionentrance": {
+        "name": "Notify HA of region entrance"
+      },
+      "notify_regionexiting": {
+        "name": "Notify HA of region exiting"
+      },
+      "notify_io": {
+        "name": "Notify HA of alarm input {io_port_id}"
+      },
+      "notify_pir": {
+        "name": "Notify HA of PIR"
+      }
+    },
+    "camera": {
+      "stream1": {
+        "name": "Main Stream"
+      },
+      "stream2": {
+        "name": "Sub-Stream"
+      },
+      "stream3": {
+        "name": "Main Stream (Event)"
+      },
+      "stream4": {
+        "name": "Transcoded Stream"
+      }
+    },
+    "light": {
+      "supplement_light": {
+        "name": "Supplement Light"
+      }
+    },
+    "sensor": {
+      "notifications_host_protocol_type": {
+        "name": "Notifications Host Protocol"
+      },
+      "notifications_host_address": {
+        "name": "Notifications Host"
+      },
+      "notifications_host_port_no": {
+        "name": "Notifications Host Port"
+      },
+      "notifications_host_path": {
+        "name": "Notifications Host Path"
+      },
+      "last_alert": {
+        "name": "Last event"
+      }
+    },
+    "image": {
+      "snapshot": {
+        "name": "{camera} Snapshot"
+      }
+    },
+    "button": {
+      "audio_alarm_test": {
+        "name": "Play Audio Alarm"
+      }
+    },
+    "select": {
+      "audio_alarm_sound": {
+        "name": "Audio Alarm Sound"
+      }
+    },
+    "number": {
+      "audio_alarm_volume": {
+        "name": "Audio Alarm Volume"
+      },
+      "audio_alarm_times": {
+        "name": "Audio Alarm Repeats"
+      }
+    }
+  },
+  "issues": {
+    "alarm_server_not_set": {
+      "title": "{device} doesn't send events to Home Assistant",
+      "description": "The Notifications Host (alarm server) of **{device}** is `{address}` with the path `{path}`, so its events don't reach Home Assistant and the event sensors stay off.\n\nIn the device's web interface, set the Notifications Host to the address of this Home Assistant with the path `{expected_path}`. You can also let the integration set it: check \"Set notifications host\" when reconfiguring the integration."
+    },
+    "remove_hikvision_next": {
+      "title": "Remove {device} from hikvision_next",
+      "description": "**{device}** is set up in both Hikvision Local and hikvision_next. Both poll the device, and its notifications host can point at only one of them.\n\n1. Remove the device from hikvision_next (Settings > Devices & services > hikvision_next).\n2. hikvision_next resets the device's notifications host when it is removed, so reload Hikvision Local afterwards, or set the notifications host again.\n\nThis message goes away once the hikvision_next entry is removed."
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "No Hikvision Local device with config entry ID {entry_id}."
+    },
+    "entry_not_loaded": {
+      "message": "{name} isn't loaded (state: {state}). Wait until it has set up, or check its status in Settings > Devices & services."
+    },
+    "cannot_connect": {
+      "message": "Cannot connect to {name}: {error}"
+    }
+  }
+}

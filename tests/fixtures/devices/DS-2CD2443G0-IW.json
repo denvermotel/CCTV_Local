@@ -7,7 +7,7 @@
             "@version": "2.0",
             "@xmlns": "http://www.hikvision.com/ver20/XMLSchema",
             "deviceName": "Pietro",
-            "deviceID": "a6b9c000-7fc0-00b0-000e-00f0fba00000",
+            "deviceID": "00000000-0000-0000-0000-000000000000",
             "deviceDescription": "IPCamera",
             "deviceLocation": "hangzhou",
             "systemContact": "Hikvision.China",
@@ -162,7 +162,7 @@
                 "@max": "16"
               },
               "isIrreversible": "true",
-              "salt": "62ed0f42b7250511f0491f335302cea138a73b9692f896001af637512c22013d",
+              "salt": "0000000000000000000000000000000000000000000000000000000000000000",
               "isSupportOnvifInfo": "true",
               "isSupportDeviceSelfSignCertExport": "true"
             },
@@ -320,13 +320,13 @@
                 "ipAddress": "1.0.0.182",
                 "portNo": "0",
                 "nasType": "NFS",
-                "path": "\\kamera3",
+                "path": "/share",
                 "status": "ok",
                 "capacity": "15359",
                 "freeSpace": "512",
                 "property": "RW",
                 "mountType": "SMB/CIFS",
-                "userName": "kamera"
+                "userName": "user"
               },
               "supportMountType": {
                 "@opt": "NFS,SMB/CIFS"
@@ -1230,6 +1230,23 @@
             ]
           }
         }
+      },
+      "Image/channels/1/capabilities": {
+        "response": {
+          "ImageChannel": {
+            "@version": "1.0",
+            "@xmlns": "http://www.hikvision.com/ver20/XMLSchema",
+            "id": "1",
+            "inputPort": "1",
+            "imageMode": {
+              "@opt": "standard,indoor,dimLight,outdoor",
+              "#text": "standard"
+            }
+          }
+        }
+      },
+      "Event/triggers/notifications/AudioAlarm/capabilities?format=json": {
+        "status_code": 404
       }
     }
   }

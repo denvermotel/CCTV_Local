@@ -1,9 +1,14 @@
 """Tests for sensor platform."""
 
-import pytest
+from dataclasses import replace
+from unittest.mock import AsyncMock, patch
+
 from homeassistant.core import HomeAssistant
-from pytest_homeassistant_custom_component.common import MockConfigEntry
 import homeassistant.helpers.entity_registry as er
+import pytest
+from pytest_homeassistant.common import MockConfigEntry
+
+from custom_components.hikvision_local.const import EVENTS_COORDINATOR, SECONDARY_COORDINATOR
 
 
 @pytest.mark.parametrize("init_integration", ["DS-7608NXI-I2"], indirect=True)
@@ -22,6 +27,7 @@ async def test_sensor_value(
     ]:
         assert (sensor := hass.states.get(entity_id))
         assert sensor.state == state
+
 
 @pytest.mark.parametrize("init_integration", ["DS-2CD2T86G2-ISU"], indirect=True)
 async def test_sensor_value_outside_network(
@@ -62,10 +68,46 @@ async def test_scenechange_support(
     data = device_data[init_integration.title]
     entities = [
         f"binary_sensor.{data['serial_no']}_1_scenechangedetection",
-        f"switch.{data['serial_no']}_1_scenechangedetection"
+        f"switch.{data['serial_no']}_1_scenechangedetection",
     ]
 
     entity_registry = er.async_get(hass)
     for entity_id in entities:
         assert (entity := entity_registry.async_get(entity_id))
         assert entity.disabled == data["disabled"]
+
+
+@pytest.mark.parametrize("init_integration", ["DS-7608NXI-I2"], indirect=True)
+async def test_alarm_server_sensor_without_coordinator_data(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+) -> None:
+    """The alarm server sensors report no value instead of crashing when the device is unreachable."""
+
+    coordinator = init_integration.runtime_data.coordinators[SECONDARY_COORDINATOR]
+    coordinator.async_set_updated_data(None)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("sensor.ds_7608nxi_i0_0p_s0000000000ccrrj00000000wcvu_alarm_server_address")
+    assert state.state == "unknown"
+
+
+@pytest.mark.parametrize("init_integration", ["DS-7608NXI-I2"], indirect=True)
+async def test_storage_sensor_follows_events_coordinator(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+) -> None:
+    """Storage sensors show the state and free space from the latest events coordinator refresh."""
+
+    entity_id = "sensor.ds_7608nxi_i0_0p_s0000000000ccrrj00000000wcvu_1_hdd1"
+    device = init_integration.runtime_data
+    hdd = device.storage[0]
+    updated = replace(hdd, status="error", freespace=hdd.freespace - 1000)
+
+    with patch.object(device, "get_storage_devices", AsyncMock(return_value=[updated])):
+        await device.coordinators[EVENTS_COORDINATOR].async_refresh()
+        await hass.async_block_till_done()
+
+    sensor = hass.states.get(entity_id)
+    assert sensor.state == "ERROR"
+    assert sensor.attributes["freespace"] == hdd.freespace - 1000

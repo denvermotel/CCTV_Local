@@ -7,7 +7,7 @@
             "@version": "2.0",
             "@xmlns": "http://www.hikvision.com/ver20/XMLSchema",
             "deviceName": "yard",
-            "deviceID": "6aff4000-1f90-00b0-0000-000c00000000",
+            "deviceID": "00000000-0000-0000-0000-000000000000",
             "deviceDescription": "IPCamera",
             "deviceLocation": "hangzhou",
             "systemContact": "Hikvision.China",
@@ -180,7 +180,7 @@
                 "true"
               ],
               "isIrreversible": "true",
-              "salt": "e161ab2e468794e550348e8ff46eadce0e70a48e954be458843523e64faca39d",
+              "salt": "0000000000000000000000000000000000000000000000000000000000000000",
               "isSupportOnvifInfo": "true",
               "isSupportDeviceCertificatesManagement": "true",
               "isSupportDeviceSelfSignCertExport": "true",
@@ -460,13 +460,13 @@
                 "ipAddress": "1.0.0.203",
                 "portNo": "0",
                 "nasType": "NFS",
-                "path": "/pub/hik",
+                "path": "/share",
                 "status": "ok",
                 "capacity": "122346",
                 "freeSpace": "119296",
                 "property": "RW",
                 "mountType": "SMB/CIFS",
-                "userName": "pub",
+                "userName": "user",
                 "Encryption": {
                   "encryptionStatus": {
                     "@opt": "unencrypted,encrypted,verfyFailed",
@@ -1823,6 +1823,45 @@
             ]
           }
         }
+      },
+      "Image/channels/1/capabilities": {
+        "response": {
+          "ImageChannel": {
+            "@version": "2.0",
+            "@xmlns": "http://www.hikvision.com/ver20/XMLSchema",
+            "id": "1",
+            "SupplementLight": {
+              "supplementLightMode": {
+                "@opt": "colorVuWhiteLight,close",
+                "#text": "colorVuWhiteLight"
+              },
+              "mixedLightBrightnessRegulatMode": {
+                "@opt": "auto,manual",
+                "#text": "auto"
+              },
+              "whiteLightBrightness": {
+                "@min": "0",
+                "@max": "100",
+                "#text": "25"
+              },
+              "isAutoModeBrightnessCfg": "true"
+            }
+          }
+        }
+      },
+      "Image/channels/1/supplementLight": {
+        "response": {
+          "SupplementLight": {
+            "@version": "2.0",
+            "@xmlns": "http://www.hikvision.com/ver20/XMLSchema",
+            "supplementLightMode": "colorVuWhiteLight",
+            "whiteLightBrightness": "25",
+            "mixedLightBrightnessRegulatMode": "auto"
+          }
+        }
+      },
+      "Event/triggers/notifications/AudioAlarm/capabilities?format=json": {
+        "status_code": 404
       }
     }
   }
